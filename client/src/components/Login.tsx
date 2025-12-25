@@ -52,6 +52,28 @@ export default function Login({ onLogin }: LoginProps) {
 
   const [isTyping, setIsTyping] = useState(false);
 
+  const initialEmojis = [...Array(5)].map((_, i) => (
+    <motion.div
+      key={i}
+      className="absolute text-2xl opacity-10"
+      initial={{ 
+        x: Math.random() * 100 + "vw", 
+        y: Math.random() * 100 + "vh" 
+      }}
+      animate={{ 
+        y: ["0vh", "100vh"],
+        rotate: 360 
+      }}
+      transition={{ 
+        duration: 20 + Math.random() * 20, 
+        repeat: Infinity, 
+        ease: "linear" 
+      }}
+    >
+      {["🌸", "✨", "🎀", "🍭"][i % 4]}
+    </motion.div>
+  ));
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (password.toLowerCase().trim() === "princess") {
@@ -67,29 +89,6 @@ export default function Login({ onLogin }: LoginProps) {
   };
 
   return (
-    const initialEmojis = [...Array(5)].map((_, i) => (
-      <motion.div
-        key={i}
-        className="absolute text-2xl opacity-10"
-        initial={{ 
-          x: Math.random() * 100 + "vw", 
-          y: Math.random() * 100 + "vh" 
-        }}
-        animate={{ 
-          y: ["0vh", "100vh"],
-          rotate: 360 
-        }}
-        transition={{ 
-          duration: 20 + Math.random() * 20, 
-          repeat: Infinity, 
-          ease: "linear" 
-        }}
-      >
-        {["🌸", "✨", "🎀", "🍭"][i % 4]}
-      </motion.div>
-    ));
-
-    return (
     <div className="min-h-screen flex items-center justify-center relative z-10 px-4 overflow-hidden bg-[#fff5f7]">
       {/* Floating emojis background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
