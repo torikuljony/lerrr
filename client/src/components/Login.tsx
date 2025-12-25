@@ -67,49 +67,36 @@ export default function Login({ onLogin }: LoginProps) {
   };
 
   return (
+    const initialEmojis = [...Array(5)].map((_, i) => (
+      <motion.div
+        key={i}
+        className="absolute text-2xl opacity-10"
+        initial={{ 
+          x: Math.random() * 100 + "vw", 
+          y: Math.random() * 100 + "vh" 
+        }}
+        animate={{ 
+          y: ["0vh", "100vh"],
+          rotate: 360 
+        }}
+        transition={{ 
+          duration: 20 + Math.random() * 20, 
+          repeat: Infinity, 
+          ease: "linear" 
+        }}
+      >
+        {["🌸", "✨", "🎀", "🍭"][i % 4]}
+      </motion.div>
+    ));
+
+    return (
     <div className="min-h-screen flex items-center justify-center relative z-10 px-4 overflow-hidden bg-[#fff5f7]">
       {/* Floating emojis background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(8)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute text-2xl opacity-20"
-            initial={{ 
-              x: Math.random() * 100 + "vw", 
-              y: Math.random() * 100 + "vh" 
-            }}
-            animate={{ 
-              y: ["0vh", "100vh"],
-              rotate: 360 
-            }}
-            transition={{ 
-              duration: 15 + Math.random() * 20, 
-              repeat: Infinity, 
-              ease: "linear" 
-            }}
-          >
-            {["🌸", "✨", "🎀", "🍭"][i % 4]}
-          </motion.div>
-        ))}
+        {initialEmojis}
         
-        <motion.div 
-          animate={{ 
-            scale: [1, 1.2, 1],
-            x: [0, 50, 0],
-            y: [0, 30, 0] 
-          }}
-          transition={{ duration: 10, repeat: Infinity }}
-          className="absolute -top-24 -left-24 w-96 h-96 bg-pink-200/40 rounded-full blur-3xl" 
-        />
-        <motion.div 
-          animate={{ 
-            scale: [1.2, 1, 1.2],
-            x: [0, -40, 0],
-            y: [0, -50, 0] 
-          }}
-          transition={{ duration: 12, repeat: Infinity }}
-          className="absolute -bottom-32 -right-32 w-[30rem] h-[30rem] bg-rose-100/50 rounded-full blur-3xl" 
-        />
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-pink-200/20 rounded-full blur-3xl" />
+        <div className="absolute -bottom-32 -right-32 w-[30rem] h-[30rem] bg-rose-100/30 rounded-full blur-3xl" />
       </div>
 
       <motion.div

@@ -14,11 +14,11 @@ export default function FloatingHearts() {
 
   useEffect(() => {
     // Create initial batch of hearts
-    const initialHearts = Array.from({ length: 15 }, (_, i) => ({
+    const initialHearts = Array.from({ length: 8 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
       scale: 0.5 + Math.random() * 0.5,
-      duration: 10 + Math.random() * 10,
+      duration: 12 + Math.random() * 8,
       delay: Math.random() * 5,
     }));
     setHearts(initialHearts);
