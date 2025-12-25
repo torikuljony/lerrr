@@ -76,7 +76,7 @@ export default function Login({ onLogin }: LoginProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password.toLowerCase().trim() === "princess" || password.toLowerCase().trim() === "0101") {
+    if (password.toLowerCase().trim() === "bell" || password.toLowerCase().trim() === "0101") {
       triggerConfetti();
       setTimeout(onLogin, 2000);
     } else {
